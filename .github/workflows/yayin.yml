@@ -1,0 +1,17 @@
+name: Kurulum
+on:
+  push:
+    paths: ["k/sha256.txt"]
+permissions:
+  contents: write
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat k/parca? > Runde-Kurulum.exe
+          sha256sum -c k/sha256.txt
+          gh release create "kurulum-$(date +%Y%m%d%H%M)" Runde-Kurulum.exe --title "Runde" --notes "Runde-Kurulum.exe dosyasını indir ve aç." --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
